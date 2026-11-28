@@ -8,11 +8,11 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const pages = ["", "about", "journal", "blog", "series", "projects", "interests", "contact", "privacy", "evidence-checks"];
         const urls = [
-          ...pages.map((p) => `${SITE.url}/${p ? p + "/" : ""}`),
-          ...getArticles().map((a) => `${SITE.url}/journal/${a.slug}/`),
-          ...getBlogPosts().map((p) => `${SITE.url}/blog/${p.slug}/`),
-          ...getPublicSeries().map((s) => `${SITE.url}/series/${s.slug}/`),
-          ...getProjects().map((p) => `${SITE.url}/projects/${p.slug}/`),
+          ...pages.map((p) => `${SITE.url}/${p}`),
+          ...getArticles().map((a) => `${SITE.url}/journal/${a.slug}`),
+          ...getBlogPosts().map((p) => `${SITE.url}/blog/${p.slug}`),
+          ...getPublicSeries().map((s) => `${SITE.url}/series/${s.slug}`),
+          ...getProjects().map((p) => `${SITE.url}/projects/${p.slug}`),
         ];
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

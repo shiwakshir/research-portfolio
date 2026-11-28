@@ -21,7 +21,7 @@ function BlogIndex() {
       <PageHeader
         eyebrow="Notes & essays"
         title="Blog"
-        lede="General writing, observations, and shorter pieces outside the formal research journal."
+        lede="Short pieces on what I am reading, building and noticing."
       />
 
       {posts.length === 0 ? (
