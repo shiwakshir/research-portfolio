@@ -5,6 +5,7 @@ summary: "How AI agents that browse websites change usability testing and UX res
 tags:
   - UX research
   - AI agents
+image: /blog/ai-agents.png
 draft: false
 ---
 

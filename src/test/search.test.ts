@@ -48,6 +48,6 @@ describe("Site search", () => {
 
   it("excludes draft blog posts from search", () => {
     const results = searchSite("Sample post");
-    expect(results.some((r) => r.type === "Blog post")).toBe(false);
+    expect(results.some((r) => r.url === "/blog/sample-post")).toBe(false);
   });
 });

@@ -75,6 +75,7 @@ export interface BlogPost {
     date: Date;
     summary: string;
     tags: string[];
+    image?: string;
     draft: boolean;
   };
 }
@@ -192,6 +193,7 @@ const allBlogPosts: BlogPost[] = Object.entries(blogRaw).map(([path, raw]) => {
       date: new Date(d.date),
       summary: d.summary ?? "",
       tags: d.tags ?? [],
+      image: d.image,
       draft: d.draft ?? false,
     },
   };

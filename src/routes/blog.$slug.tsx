@@ -16,6 +16,7 @@ export const Route = createFileRoute("/blog/$slug")({
       path: `/blog/${p.slug}`,
       title: p.data.title,
       description: p.data.summary,
+      image: p.data.image,
       article: { date: p.data.date, author: SITE.author.name },
     });
   },
