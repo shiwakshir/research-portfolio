@@ -17,6 +17,7 @@ export function SiteFooter() {
             <h2 className="font-semibold uppercase tracking-wider text-fg mb-2">Publication</h2>
             <ul className="text-fg-muted [&_a]:inline-block [&_a]:py-1">
               <li><Link to="/journal" className="hover:text-fg transition-colors">Journal</Link></li>
+              <li><Link to="/blog" className="hover:text-fg transition-colors">Blog</Link></li>
               <li><Link to="/projects" className="hover:text-fg transition-colors">Projects</Link></li>
               <li><Link to="/interests" className="hover:text-fg transition-colors">Research themes</Link></li>
             </ul>

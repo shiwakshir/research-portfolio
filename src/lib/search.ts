@@ -1,4 +1,4 @@
-import { getArticles, getProjects } from "@/lib/content";
+import { getArticles, getBlogPosts, getProjects } from "@/lib/content";
 import { getEntryPreviews } from "@/lib/entry-previews";
 import { ROADMAP_STAGES } from "@/data/roadmap";
 import { THEMES } from "@/routes/interests";
@@ -76,6 +76,18 @@ export function getSearchIndex(): SearchResultItem[] {
       summary: a.data.abstract || a.data.subtitle || "",
       url: `/journal/${a.slug}`,
       searchText: `${a.data.title} ${a.data.subtitle || ""} ${a.data.abstract} ${a.data.category} ${a.data.tags.join(" ")} ${stripHtml(a.html)}`,
+    });
+  }
+
+  // 6. Published Blog Posts
+  for (const p of getBlogPosts()) {
+    items.push({
+      id: `blog-${p.slug}`,
+      title: p.data.title,
+      type: "Blog post",
+      summary: p.data.summary,
+      url: `/blog/${p.slug}`,
+      searchText: `${p.data.title} ${p.data.summary} ${p.data.tags.join(" ")} ${stripHtml(p.html)}`,
     });
   }
 

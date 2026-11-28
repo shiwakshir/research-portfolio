@@ -15,6 +15,7 @@ describe("App routing", () => {
     "/about",
     "/contact",
     "/journal",
+    "/blog",
     "/projects",
     "/interests",
     "/privacy",
@@ -51,5 +52,13 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/journal/previews/what-counts-as-a-flare").at(-1)?.routeId).toBe("/journal/previews/$entry");
     expect(router.matchRoutes("/journal/what-counts-as-a-flare").at(-1)?.routeId).toBe("/journal/$slug");
+  });
+
+  it("matches blog post slug routes", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes("/blog/sample-post");
+    expect(matches.at(-1)?.routeId).toBe("/blog/$slug");
+    const match = matches.at(-1);
+    expect(match?.params && "slug" in match.params ? match.params.slug : undefined).toBe("sample-post");
   });
 });

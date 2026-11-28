@@ -18,6 +18,8 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SearchDotjsonRouteImport } from './routes/search[.]json'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
@@ -72,6 +74,16 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JournalIndexRoute = JournalIndexRouteImport.update({
   id: '/journal/',
   path: '/journal/',
@@ -123,9 +135,11 @@ export interface FileRoutesByFullPath {
   '/rss.xml': typeof RssDotxmlRoute
   '/search.json': typeof SearchDotjsonRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/series/$slug': typeof SeriesSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/series/': typeof SeriesIndexRoute
@@ -142,9 +156,11 @@ export interface FileRoutesByTo {
   '/rss.xml': typeof RssDotxmlRoute
   '/search.json': typeof SearchDotjsonRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/series/$slug': typeof SeriesSlugRoute
+  '/blog': typeof BlogIndexRoute
   '/journal': typeof JournalIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/series': typeof SeriesIndexRoute
@@ -162,9 +178,11 @@ export interface FileRoutesById {
   '/rss.xml': typeof RssDotxmlRoute
   '/search.json': typeof SearchDotjsonRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/series/$slug': typeof SeriesSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/series/': typeof SeriesIndexRoute
@@ -183,9 +201,11 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/search.json'
     | '/sitemap.xml'
+    | '/blog/$slug'
     | '/journal/$slug'
     | '/projects/$slug'
     | '/series/$slug'
+    | '/blog/'
     | '/journal/'
     | '/projects/'
     | '/series/'
@@ -202,9 +222,11 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/search.json'
     | '/sitemap.xml'
+    | '/blog/$slug'
     | '/journal/$slug'
     | '/projects/$slug'
     | '/series/$slug'
+    | '/blog'
     | '/journal'
     | '/projects'
     | '/series'
@@ -221,9 +243,11 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/search.json'
     | '/sitemap.xml'
+    | '/blog/$slug'
     | '/journal/$slug'
     | '/projects/$slug'
     | '/series/$slug'
+    | '/blog/'
     | '/journal/'
     | '/projects/'
     | '/series/'
@@ -241,9 +265,11 @@ export interface RootRouteChildren {
   RssDotxmlRoute: typeof RssDotxmlRoute
   SearchDotjsonRoute: typeof SearchDotjsonRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   JournalSlugRoute: typeof JournalSlugRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   SeriesSlugRoute: typeof SeriesSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   JournalIndexRoute: typeof JournalIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
   SeriesIndexRoute: typeof SeriesIndexRoute
@@ -316,6 +342,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journal/': {
       id: '/journal/'
       path: '/journal'
@@ -385,9 +425,11 @@ const rootRouteChildren: RootRouteChildren = {
   RssDotxmlRoute: RssDotxmlRoute,
   SearchDotjsonRoute: SearchDotjsonRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  BlogSlugRoute: BlogSlugRoute,
   JournalSlugRoute: JournalSlugRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   SeriesSlugRoute: SeriesSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
   JournalIndexRoute: JournalIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
   SeriesIndexRoute: SeriesIndexRoute,

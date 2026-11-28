@@ -1,15 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE } from "@/config/site";
-import { getArticles, getProjects, getPublicSeries } from "@/lib/content";
+import { getArticles, getBlogPosts, getProjects, getPublicSeries } from "@/lib/content";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const pages = ["", "about", "journal", "series", "projects", "interests", "contact", "privacy", "evidence-checks"];
+        const pages = ["", "about", "journal", "blog", "series", "projects", "interests", "contact", "privacy", "evidence-checks"];
         const urls = [
           ...pages.map((p) => `${SITE.url}/${p ? p + "/" : ""}`),
           ...getArticles().map((a) => `${SITE.url}/journal/${a.slug}/`),
+          ...getBlogPosts().map((p) => `${SITE.url}/blog/${p.slug}/`),
           ...getPublicSeries().map((s) => `${SITE.url}/series/${s.slug}/`),
           ...getProjects().map((p) => `${SITE.url}/projects/${p.slug}/`),
         ];

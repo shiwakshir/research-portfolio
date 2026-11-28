@@ -45,4 +45,9 @@ describe("Site search", () => {
   it("returns empty array for non-matching queries", () => {
     expect(searchSite("xyznonexistentterm12345")).toEqual([]);
   });
+
+  it("excludes draft blog posts from search", () => {
+    const results = searchSite("Sample post");
+    expect(results.some((r) => r.type === "Blog post")).toBe(false);
+  });
 });

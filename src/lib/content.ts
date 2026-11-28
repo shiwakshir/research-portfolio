@@ -67,6 +67,18 @@ export interface SeriesEntry {
   };
 }
 
+export interface BlogPost {
+  slug: string;
+  html: string;
+  data: {
+    title: string;
+    date: Date;
+    summary: string;
+    tags: string[];
+    draft: boolean;
+  };
+}
+
 const EVIDENCE_LABELS: Record<string, string> = {
   "what-the-evidence-says": "What the evidence says",
   "my-interpretation": "My interpretation",
@@ -122,6 +134,11 @@ const seriesRaw = import.meta.glob("/src/content/series/*.md", {
   import: "default",
   eager: true,
 }) as Record<string, string>;
+const blogRaw = import.meta.glob("/src/content/blog/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
 
 const allJournal: JournalEntry[] = Object.entries(journalRaw).map(([path, raw]) => {
   const { fm, body } = split(raw);
@@ -164,11 +181,34 @@ const allSeries: SeriesEntry[] = Object.entries(seriesRaw).map(([path, raw]) => 
   };
 });
 
+const allBlogPosts: BlogPost[] = Object.entries(blogRaw).map(([path, raw]) => {
+  const { fm, body } = split(raw);
+  const d: any = fm;
+  return {
+    slug: slugOf(path as string),
+    html: renderBody(body),
+    data: {
+      title: d.title,
+      date: new Date(d.date),
+      summary: d.summary ?? "",
+      tags: d.tags ?? [],
+      draft: d.draft ?? false,
+    },
+  };
+});
+
 /** Published journal entries, newest first. Drafts are never exposed. */
 export function getArticles(): JournalEntry[] {
   return allJournal
     .filter((a) => !a.data.draft)
     .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+}
+
+/** Published blog posts, newest first. Drafts are never exposed. */
+export function getBlogPosts(): BlogPost[] {
+  return allBlogPosts
+    .filter((p) => !p.data.draft)
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
 export function getProjects(): ProjectEntry[] {

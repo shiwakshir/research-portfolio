@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { getArticles, getProjects, getPublicSeries, renderBody } from "@/lib/content";
+import { getArticles, getBlogPosts, getProjects, getPublicSeries, renderBody } from "@/lib/content";
 
 describe("content rules", () => {
   it("never exposes draft journal entries", () => {
     const slugs = getArticles().map((a) => a.slug);
     expect(slugs).not.toContain("what-counts-as-a-flare");
+  });
+
+  it("never exposes draft blog posts", () => {
+    const slugs = getBlogPosts().map((p) => p.slug);
+    expect(slugs).not.toContain("sample-post");
   });
 
   it("hides series that are not public", () => {
