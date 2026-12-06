@@ -15,7 +15,7 @@ export const Route = createFileRoute("/journal/stages/$stage")({
     const stage = getResearchStage(params.stage);
     return pageHead({
       path: stage ? `/journal/stages/${stage.id}` : "/journal",
-      title: stage ? `${stage.title} · Living with flare-ups` : "Research chapter unavailable",
+      title: stage ? `${stage.title} · Between Appointments` : "Research chapter unavailable",
       description: stage ? `${stage.text} Research notes and journal entries by Shiwakshi Rashmi.` : "Explore the research journal of Shiwakshi Rashmi.",
     });
   },
@@ -39,7 +39,7 @@ function StagePage() {
       <Button variant="link" asChild className="p-0 mb-8 font-sans text-xs"><Link to="/journal"><ArrowLeft />Research journal</Link></Button>
       <header className="chapter-heading rise">
         <div className="space-y-4">
-          <div className="eyebrow flex items-center gap-3"><span>Living with flare-ups</span><span className="chapter-label">{stageLabel(index)}</span></div>
+          <div className="eyebrow flex items-center gap-3"><span>Between Appointments</span><span className="chapter-label">{stageLabel(index)}</span></div>
           <h1 className="page-title">{stage.title}</h1>
           <p className="lede">{stage.text}</p>
         </div>

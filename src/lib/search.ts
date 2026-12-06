@@ -63,7 +63,7 @@ export function getSearchIndex(): SearchResultItem[] {
       type: "Inquiry stage",
       summary: s.text,
       url: `/journal/stages/${s.id}`,
-      searchText: `${s.title} ${s.text} Living with flare-ups flare flares research stage chapter`,
+      searchText: `${s.title} ${s.text} Between Appointments flare flares research stage chapter`,
     });
   }
 

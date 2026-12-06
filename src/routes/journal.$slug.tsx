@@ -38,7 +38,7 @@ function ArticlePage() {
     <main>
       <article className="max-w-[56rem] mx-auto px-4 sm:px-6 py-12 md:py-16">
         <header className="space-y-4 max-w-[38rem] mb-10">
-          {stage && <Link to="/journal/stages/$stage" params={{ stage: stage.id }} className="inline-block font-sans text-xs text-link underline underline-offset-4">← Living with flare-ups · {stage.title}</Link>}
+          {stage && <Link to="/journal/stages/$stage" params={{ stage: stage.id }} className="inline-block font-sans text-xs text-link underline underline-offset-4">← Between Appointments · {stage.title}</Link>}
           <div className="eyebrow flex flex-wrap items-center gap-3">
             <span className="numeral text-2xl normal-case tracking-normal">No. {pad(d.articleNumber)}</span><span className="h-px w-8 bg-rule-strong" /><span>{d.category}</span>
             {d.series && (<><span>·</span><span>{d.series.title || d.series.id}</span></>)}

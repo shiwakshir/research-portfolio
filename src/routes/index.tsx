@@ -126,8 +126,8 @@ function Index() {
             <div className="grid items-center gap-10 md:grid-cols-[1fr_1fr]">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Current inquiry · UX research</p>
-                <h3 className="mt-3 font-serif text-4xl">Living with flare-ups</h3>
-                <p className="mt-4 text-lg text-muted-foreground">An independent study into what happens when symptoms flare, what helps, and where digital tools fall short.</p>
+                <h3 className="mt-3 font-serif text-4xl">Between Appointments</h3>
+                <p className="mt-4 text-lg text-muted-foreground">Research notes on living with fluctuating health, and the technology that could help. The first inquiry looks at what happens when symptoms flare, what helps, and where digital tools fall short.</p>
               </div>
               <div>
                 <svg viewBox="0 0 400 120" className="w-full" aria-hidden>

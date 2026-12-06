@@ -44,7 +44,7 @@ function JournalIndex() {
       <section className="journal-study mb-14" aria-labelledby="journal-study-heading">
         <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
           <div>
-            <p className="eyebrow mb-2">Living with flare-ups</p>
+            <p className="eyebrow mb-2">Between Appointments</p>
             <h2 id="journal-study-heading" className="font-serif text-2xl font-normal text-fg">From evidence to possibility</h2>
           </div>
           <span className="font-serif italic text-sm text-fg-muted">An open research notebook</span>
