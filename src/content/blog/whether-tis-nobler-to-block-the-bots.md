@@ -5,6 +5,7 @@ summary: "AI agents are starting to shop for us. Whether businesses should let t
 tags:
   - Customer experience
   - AI agents
+image: /blog/whether-tis-nobler.png
 draft: false
 ---
 
