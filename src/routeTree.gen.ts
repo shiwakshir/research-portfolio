@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AgentsRouteImport } from './routes/agents'
+import { Route as BotsRouteImport } from './routes/bots'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EvidenceChecksRouteImport } from './routes/evidence-checks'
 import { Route as InterestsRouteImport } from './routes/interests'
@@ -43,6 +44,11 @@ const AboutRoute = AboutRouteImport.update({
 const AgentsRoute = AgentsRouteImport.update({
   id: '/agents',
   path: '/agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BotsRoute = BotsRouteImport.update({
+  id: '/bots',
+  path: '/bots',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -135,6 +141,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agents': typeof AgentsRoute
+  '/bots': typeof BotsRoute
   '/contact': typeof ContactRoute
   '/evidence-checks': typeof EvidenceChecksRoute
   '/interests': typeof InterestsRoute
@@ -157,6 +164,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agents': typeof AgentsRoute
+  '/bots': typeof BotsRoute
   '/contact': typeof ContactRoute
   '/evidence-checks': typeof EvidenceChecksRoute
   '/interests': typeof InterestsRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agents': typeof AgentsRoute
+  '/bots': typeof BotsRoute
   '/contact': typeof ContactRoute
   '/evidence-checks': typeof EvidenceChecksRoute
   '/interests': typeof InterestsRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/agents'
+    | '/bots'
     | '/contact'
     | '/evidence-checks'
     | '/interests'
@@ -226,6 +236,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/agents'
+    | '/bots'
     | '/contact'
     | '/evidence-checks'
     | '/interests'
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/agents'
+    | '/bots'
     | '/contact'
     | '/evidence-checks'
     | '/interests'
@@ -271,6 +283,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AgentsRoute: typeof AgentsRoute
+  BotsRoute: typeof BotsRoute
   ContactRoute: typeof ContactRoute
   EvidenceChecksRoute: typeof EvidenceChecksRoute
   InterestsRoute: typeof InterestsRoute
@@ -311,6 +324,13 @@ declare module '@tanstack/react-router' {
       path: '/agents'
       fullPath: '/agents'
       preLoaderRoute: typeof AgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bots': {
+      id: '/bots'
+      path: '/bots'
+      fullPath: '/bots'
+      preLoaderRoute: typeof BotsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -439,6 +459,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AgentsRoute: AgentsRoute,
+  BotsRoute: BotsRoute,
   ContactRoute: ContactRoute,
   EvidenceChecksRoute: EvidenceChecksRoute,
   InterestsRoute: InterestsRoute,
